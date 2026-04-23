@@ -1,1 +1,85 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Test de Velocidad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      background: #0d1117;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 100px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+    }
+
+    button {
+      background: #00c853;
+      border: none;
+      padding: 20px 40px;
+      font-size: 1.5rem;
+      border-radius: 10px;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    button:hover {
+      background: #00e676;
+    }
+
+    .result {
+      margin-top: 40px;
+      font-size: 1.8rem;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<h1>🚀 Test de Velocidad</h1>
+
+<button onclick="startTest()">INICIAR</button>
+
+<div class="result" id="result">Esperando prueba...</div>
+
+<script src="https://cdn.jsdelivr.net/gh/librespeed/speedtest/speedtest.js"></script>
+
+<script>
+  function startTest() {
+
+    var s = new Speedtest();
+
+    // 🔥 TU BACKEND (NGROK)
+    s.setParameter("url_dl","https://angelfish-tackiness-reconfirm.ngrok-free.dev/speedtest/backend/garbage.php?cors=true");
+    s.setParameter("url_ul","https://angelfish-tackiness-reconfirm.ngrok-free.dev/speedtest/backend/empty.php?cors=true");
+    s.setParameter("url_ping","https://angelfish-tackiness-reconfirm.ngrok-free.dev/speedtest/backend/empty.php?cors=true");
+    s.setParameter("url_getIp","https://angelfish-tackiness-reconfirm.ngrok-free.dev/speedtest/backend/getIP.php?cors=true");
+
+    var result = document.getElementById("result");
+
+    s.onupdate = function(data){
+      result.innerHTML =
+        "⬇ Descarga: " + (data.dlStatus || 0).toFixed(2) + " Mbps<br>" +
+        "⬆ Subida: " + (data.ulStatus || 0).toFixed(2) + " Mbps<br>" +
+        "📡 Ping: " + (data.pingStatus || 0).toFixed(2) + " ms";
+    };
+
+    s.onend = function(){
+      result.innerHTML += "<br><br>✅ Prueba finalizada";
+    };
+
+    s.start();
+  }
+</script>
+
+</body>
+</html>
 
