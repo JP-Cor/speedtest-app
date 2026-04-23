@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.container {
+  text-align: center;
+  padding: 2rem;
+  width: 100%;
+  max-width: 700px;
+}
+
+h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #a0c4d8;
+  margin-bottom: 2.5rem;
+}
+
+.gauge-row {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.gauge-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  min-width: 160px;
+  transition: background 0.3s;
+}
+
+.gauge-card.active {
+  background: rgba(0, 200, 150, 0.15);
+  border-color: rgba(0, 200, 150, 0.5);
+}
+
+.gauge-card.done {
+  background: rgba(0, 160, 120, 0.12);
+  border-color: rgba(0, 200, 150, 0.3);
+}
+
+.gauge-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #a0c4d8;
+  margin-bottom: 0.6rem;
+}
+
+.gauge-value {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #00e5b0;
+  margin-bottom: 0.3rem;
+  transition: all 0.2s;
+}
+
+.gauge-unit {
+  font-size: 0.85rem;
+  color: #a0c4d8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.progress-wrap {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  height: 8px;
+  margin: 0 auto 1.2rem;
+  max-width: 500px;
+  overflow: hidden;
+  display: none;
+}
+
+.progress-wrap.visible {
+  display: block;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00c896, #00e5b0);
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+.status {
+  font-size: 0.95rem;
+  color: #a0c4d8;
+  min-height: 1.4em;
+  margin-bottom: 1.8rem;
+}
+
+#btn-start {
+  background: linear-gradient(135deg, #00c896, #00a878);
+  border: none;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 0.85rem 3rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: opacity 0.2s, transform 0.1s;
+  box-shadow: 0 4px 20px rgba(0, 200, 150, 0.35);
+}
+
+#btn-start:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+#btn-start:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
